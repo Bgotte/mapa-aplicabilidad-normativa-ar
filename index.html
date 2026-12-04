@@ -137,7 +137,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--linea);font-s
 <header>
   <h1>Mapa de aplicabilidad normativa de seguridad de la información — Argentina</h1>
   <p class="bajada">Herramienta orientativa para identificar qué normas, regulaciones, estándares y marcos de seguridad de la información y ciberseguridad pueden alcanzar a una organización que opera en Argentina, según su industria, actividad, datos, contratos y jurisdicción.</p>
-  <p class="firma">Elaborado por <b>Bernardita Götte</b> · Versión 1.1 · Revisado 21/09/2026</p>
+  <p class="firma">Elaborado por <b>Bernardita Götte</b> · Versión 1.2 · Revisado 03/12/2026</p>
 </header>
 
 <div class="aviso">
@@ -215,13 +215,14 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--linea);font-s
 
 <script>
 /* ==========================================================================
-   MODELO DE DATOS v1.1
+   MODELO DE DATOS v1.2
 
    Cada ficha:
      id           identificador estable (no cambiarlo nunca: es el ancla)
      nom          nombre
      emisor       quién la emite
-     tipo         ley | resolucion | disposicion | estandar | marco | esquema
+     tipo         ley | decision | resolucion | disposicion | estandar | marco |
+                  esquema
      vincula      legal | contractual | referencia | practica | contexto
      capa         0 base · 1 sectorial · 2 transversal · 3 por jurisdicción/actividad
      ind          array de industrias (solo capa 1)
@@ -287,6 +288,8 @@ const FLAGS = [
    nota:'Origen racial o étnico, opiniones políticas, convicciones religiosas, filosóficas o morales, afiliación sindical, salud y vida sexual.'},
   {id:'alto_riesgo',grupo:'datos',preg:'¿Tratás datos biométricos, de geolocalización o de menores?',
    nota:'No son “sensibles” por definición legal, pero reciben tratamiento reforzado en la práctica.'},
+  {id:'datos_geneticos',grupo:'datos',preg:'¿Tratás datos genéticos?',
+   nota:'Datos relativos a las características genéticas heredadas o adquiridas que informan sobre la fisiología o la salud de una persona.'},
   {id:'tarjetas',grupo:'datos',preg:'¿Almacenás, procesás o transmitís datos de tarjetas de pago?'},
   {id:'ot',grupo:'oper',preg:'¿Tenés tecnología operativa, industrial o SCADA?'},
   {id:'desarrollo',grupo:'oper',preg:'¿Desarrollás software propio?'},
@@ -302,6 +305,12 @@ const FLAGS = [
   {id:'proveedor_regulado',grupo:'oper',preg:'¿Le prestás servicios críticos a una empresa regulada?',
    nota:'Entidad financiera, aseguradora, prestador de salud, organismo público.'},
   {id:'uif',grupo:'oper',preg:'¿Sos sujeto obligado ante la UIF?'},
+  {id:'spn',grupo:'oper',preg:'¿Sos un organismo o jurisdicción del Sector Público Nacional?'},
+  {id:'proveedor_spn',grupo:'oper',preg:'¿Contratás con organismos del Sector Público Nacional?',
+   nota:'Incluye provisión de equipamiento, servicios o sistemas alcanzados por pliegos de contratación pública.'},
+  {id:'equipamiento_telecom_critico',grupo:'oper',preg:'¿Adquirís, contratás, instalás u operás equipamiento destinado a infraestructuras críticas de telecomunicaciones?'},
+  {id:'psav',grupo:'oper',preg:'¿Realizás actividades de proveedor de servicios de activos virtuales (PSAV)?',
+   nota:'Alcanza la actividad, estés o no inscripto todavía en el registro de la CNV.'},
   {id:'datos_fuera_ar',grupo:'geo',preg:'¿Alojás o transferís datos personales fuera de Argentina?',
    nota:'Incluye nube, casa matriz, proveedores de soporte y respaldos en el exterior.'},
   {id:'personas_ue',grupo:'geo',preg:'¿Ofrecés bienes o servicios a personas en la Unión Europea, o monitoreás su comportamiento?'},
@@ -350,13 +359,13 @@ const NORMAS = [
  url:'https://www.argentina.gob.ar/normativa/nacional/41094/texto',
  vigencia:'vigente',validado:true,revisado:'2026-09-20'},
 
-{id:'transferencia-internacional',nom:'Disposición 60-E/2016 y Resolución AAIP 198/2023 — Transferencia internacional',emisor:'AAIP',
+{id:'transferencia-internacional',nom:'Disposición 60-E/2016 y Resoluciones AAIP 198/2023 y 188/2026 — Transferencia internacional',emisor:'AAIP',
  tipo:'resolucion',vincula:'legal',capa:0,aplica:{allOf:['datos_personales','datos_fuera_ar']},
- exige:'Transferir datos personales a un país sin nivel de protección adecuado exige consentimiento informado del titular o garantías contractuales. Las cláusulas modelo de la 60-E/2016 siguen vigentes; la Resolución 198/2023 sumó las de la Red Iberoamericana sin reemplazarlas. Un contrato distinto al modelo requiere aprobación de la Agencia.',
+ exige:'Transferir datos personales a un país sin nivel de protección adecuado exige consentimiento informado del titular o garantías contractuales. Las cláusulas modelo de la 60-E/2016 siguen vigentes; la Resolución 198/2023 sumó las de la Red Iberoamericana y la Resolución 188/2026 aprobó las del Comité Consultivo del Convenio 108, entre responsables, entre responsables y encargados y entre encargados. Usar un modelo aprobado evita someter cada transferencia a aprobación previa. Si el contrato se aparta de los modelos, la solicitud de aprobación se presenta dentro de los 30 días de celebrado.',
  evidencia:'autodeclaracion',evidNota:'Cláusulas contractuales modelo firmadas, o contrato aprobado por la AAIP',
- ref:'Disposición DNPDP 60-E/2016 (mod. Res. AAIP 34/2019); Resolución AAIP 198/2023',
- url:'https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-198-2023-391538/texto',
- vigencia:'vigente',validado:true,revisado:'2026-09-20'},
+ ref:'Disposición DNPDP 60-E/2016 (mod. Res. AAIP 34/19); Resolución AAIP 198/2023; Resolución AAIP 188/2026 (B.O. 25/11/2026); Ley 25.326, art. 12',
+ url:'https://www.argentina.gob.ar/normativa/nacional/norma-432523/texto',
+ vigencia:'vigente',validado:true,revisado:'2026-12-03'},
 
 {id:'ley-26388',nom:'Ley 26.388 — Delitos informáticos',emisor:'Congreso de la Nación',
  tipo:'ley',vincula:'contexto',capa:0,aplica:null,
@@ -586,6 +595,47 @@ const NORMAS = [
  ref:'NIST SP 800-218 v1.1 (final). La v1.2 sigue como Initial Public Draft',url:'https://csrc.nist.gov/pubs/sp/800/218/final',vigencia:'vigente',validado:true,revisado:'2026-09-20'},
 
 /* ---- CAPA 3 ---- */
+{id:'da-641-2021',nom:'Decisión Administrativa 641/2021 — Requisitos mínimos de seguridad para el Sector Público Nacional',emisor:'Jefatura de Gabinete de Ministros',
+ tipo:'decision',vincula:'legal',capa:3,aplica:{anyOf:['spn','proveedor_spn']},
+ exige:'Los organismos del Sector Público Nacional deben aprobar una Política de Seguridad de la Información sobre la base de una evaluación de riesgos, y un Plan de Seguridad con plazos de cumplimiento. Los requisitos alcanzan también a los terceros que contratan con esos organismos, en lo relativo a las tareas contratadas y en los términos que establezca cada organismo por vía normativa o contractual.',
+ evidencia:'autodeclaracion',evidNota:'Política de Seguridad de la Información y Plan de Seguridad aprobados; cláusulas y compromisos de seguridad en la contratación',
+ ref:'Decisión Administrativa 641/2021, arts. 1 a 3 y 6, y Anexo I. Deroga la DA 669/2004',
+ url:'https://www.argentina.gob.ar/normativa/nacional/norma-351345/texto',
+ vigencia:'vigente',validado:true,revisado:'2026-12-03'},
+
+{id:'cnc-disp-1-2026',nom:'Disposición CNC 1/2026 — Planes de contingencia y centros de datos de respaldo',emisor:'Centro Nacional de Ciberseguridad',
+ tipo:'disposicion',vincula:'legal',capa:3,aplica:'spn',
+ exige:'Obliga a los organismos alcanzados del Sector Público Nacional a elaborar políticas de contingencia, inventario de sistemas, clasificación por criticidad, planes de recuperación con responsables y contactos de emergencia, programa de pruebas de periodicidad mínima anual y estrategia de respaldo. El Centro de Procesamiento de Datos de Respaldo debe estar en territorio argentino, a no menos de 1.500 km del principal, cumplir estándar Tier III desde el inicio y certificarlo formalmente dentro de los 20 meses. Exige además dos enlaces de comunicaciones independientes entre ambos centros, preferentemente por rutas físicas diferenciadas y, de ser posible, con proveedores distintos. Los planes deben contemplar escenarios de ransomware y destrucción física.',
+ evidencia:'autodeclaracion',evidNota:'Política y planes de contingencia documentados, inventario y clasificación de sistemas, registro de pruebas anuales, certificación Tier III del centro de respaldo',
+ ref:'Disposición CNC 1/2026 (B.O. 13/05/2026) y Anexo I, caps. 1 a 3. El plazo de adecuación de 180 días desde su entrada en vigencia venció el 10/11/2026. Dictada en ejercicio de las funciones del art. 24 inc. 14 del Decreto 941/2025, que creó el CNC',
+ url:'https://www.argentina.gob.ar/normativa/nacional/disposici%C3%B3n-1-2026-425749/texto',
+ vigencia:'vigente',validado:true,revisado:'2026-12-03'},
+
+{id:'cnc-disp-7-2026',nom:'Disposición CNC 7/2026 — Seguridad de la cadena de suministro en telecomunicaciones críticas',emisor:'Centro Nacional de Ciberseguridad',
+ tipo:'disposicion',vincula:'legal',capa:3,aplica:{allOf:['equipamiento_telecom_critico',{anyOf:['spn','proveedor_spn']}]},
+ exige:'Aprueba los Requisitos Técnicos de Seguridad de la Cadena de Suministro para equipamiento destinado a infraestructuras críticas de telecomunicaciones, con referencia al estándar SCS 9001 de la TIA. Son obligatorios para el Sector Público Nacional respecto del equipamiento alcanzado, y de carácter orientativo y de adhesión voluntaria para los demás sujetos: a un proveedor privado le llegan por pliegos de contratación pública, por contrato o por normativa sectorial del ENACOM, no por aplicación directa de esta disposición.',
+ evidencia:'evaluacion',evidNota:'Certificación o evaluación SCS 9001 del proveedor cuando el pliego o el contrato la exige',
+ ref:'Disposición CNC 7/2026 (B.O. 06/11/2026), arts. 1 a 4 y Anexo I. El art. 2 delimita el alcance obligatorio para el Sector Público Nacional y las vías por las que puede alcanzar a terceros; el art. 4 prevé que el CNC identifique las Infraestructuras Críticas de Información dentro de los 90 días',
+ url:'https://www.argentina.gob.ar/normativa/nacional/norma-432073/texto',
+ vigencia:'vigente',validado:true,revisado:'2026-12-03'},
+
+{id:'cnv-1172-2026',nom:'CNV Resolución General 1172/2026 — Ciberseguridad de proveedores de servicios de activos virtuales',emisor:'Comisión Nacional de Valores',
+ tipo:'resolucion',vincula:'legal',capa:3,aplica:'psav',
+ exige:'Los PSAV deben establecer, implementar y mantener políticas, procedimientos y controles de ciberseguridad con enfoque basado en riesgos, incluyendo gobernanza con evaluaciones periódicas internas y auditorías sobre la ciberresiliencia de la infraestructura, y formación del personal con acceso a sistemas y procesos restringidos. Los PSAV de categoría 4 que custodian activos virtuales por cuenta de clientes deben usar esquemas de custodia de llaves privadas con mecanismos tecnológicos que mitiguen el riesgo de robo.',
+ evidencia:'informe',evidNota:'Informe de idóneo informático sobre inalterabilidad, seguridad, backup y contingencia, presentado por la AIF; auditoría anual de sistemas',
+ ref:'CNV Resolución General 1172/2026 (B.O. 15/10/2026), arts. 14, 18 y 21. Modifica las Normas (N.T. 2013 y mod.)',
+ url:'https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-1172-2026-431259/texto',
+ vigencia:'vigente',validado:true,revisado:'2026-12-03'},
+
+{id:'res-aaip-255-2022',nom:'Resolución AAIP 255/2022 — Datos genéticos',emisor:'AAIP',
+ tipo:'resolucion',vincula:'legal',capa:0,aplica:'datos_geneticos',
+ analisis:true,
+ exige:'Los datos genéticos se consideran datos personales de carácter sensible cuando identifican de manera unívoca a una persona y de ellos puede desprenderse información relativa a su salud o fisiología, o cuando su uso puede resultar potencialmente discriminatorio. Determinar si un tratamiento concreto reúne esas condiciones requiere análisis. Cuando las reúne, deben implementarse mayores niveles de seguridad y confidencialidad y mayores restricciones de acceso, uso y circulación, conforme al art. 9 de la Ley 25.326 y la Resolución AAIP 47/2018.',
+ evidencia:'autodeclaracion',evidNota:'Medidas reforzadas de seguridad y control de acceso sobre el tratamiento de datos genéticos',
+ ref:'Resolución AAIP 255/2022 (B.O. 16/12/2022), arts. 1 y 2. Criterio orientador de observancia obligatoria para los sujetos alcanzados por la Ley 25.326. No altera la definición legal de datos sensibles del art. 2 de la ley',
+ url:'https://www.argentina.gob.ar/normativa/nacional/norma-376740/texto',
+ vigencia:'vigente',validado:true,revisado:'2026-12-03'},
+
 {id:'gdpr',nom:'GDPR — Reglamento UE 2016/679',emisor:'Unión Europea',
  tipo:'ley',vincula:'legal',capa:3,aplica:{allOf:['datos_personales','personas_ue']},
  exige:'Base legal, derechos del titular y condiciones de transferencia internacional. La brecha se notifica a la autoridad sin dilación indebida y, de ser posible, dentro de las 72 horas, salvo que sea improbable que genere riesgo para los derechos y libertades de las personas. Para una organización sin establecimiento en la UE se activa por ofrecer bienes o servicios a personas allí, o por monitorear su comportamiento.',
